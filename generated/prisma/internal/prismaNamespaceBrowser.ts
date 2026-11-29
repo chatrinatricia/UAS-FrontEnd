@@ -56,7 +56,8 @@ export const ModelName = {
   AboutContent: 'AboutContent',
   Memory: 'Memory',
   Place: 'Place',
-  Sejarah: 'Sejarah'
+  Sejarah: 'Sejarah',
+  TutorialVideo: 'TutorialVideo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -153,6 +154,15 @@ export const SejarahScalarFieldEnum = {
 } as const
 
 export type SejarahScalarFieldEnum = (typeof SejarahScalarFieldEnum)[keyof typeof SejarahScalarFieldEnum]
+
+
+export const TutorialVideoScalarFieldEnum = {
+  slot: 'slot',
+  title: 'title',
+  youtubeId: 'youtubeId'
+} as const
+
+export type TutorialVideoScalarFieldEnum = (typeof TutorialVideoScalarFieldEnum)[keyof typeof TutorialVideoScalarFieldEnum]
 
 
 export const SortOrder = {

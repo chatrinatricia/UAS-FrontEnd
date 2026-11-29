@@ -1,6 +1,6 @@
 "use client";
 // Editor slide hero: tambah, ubah, hapus. Form terkendali (controlled input) + tabel + modal hapus.
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Col from "react-bootstrap/Col";
@@ -10,6 +10,7 @@ import Table from "react-bootstrap/Table";
 import ConfirmModal from "@/components/admin/ConfirmModal";
 import type { Notify, SetList } from "@/components/admin/types";
 import { api, errorMessage } from "@/lib/api";
+import { IMAGE_ACCEPT, MAX_IMAGE_KB, readImageFile } from "@/lib/image-upload";
 import type { HeroSlide } from "@/lib/types";
 
 type HeroEditorProps = {
@@ -18,7 +19,7 @@ type HeroEditorProps = {
   notify: Notify;
 };
 
-const emptyForm = { title: "", subtitle: "", imageUrl: "/images/" };
+const emptyForm = { title: "", subtitle: "", imageUrl: "" };
 
 export default function HeroEditor({ slides, setSlides, notify }: HeroEditorProps) {
   const [form, setForm] = useState(emptyForm);
@@ -36,8 +37,24 @@ export default function HeroEditor({ slides, setSlides, notify }: HeroEditorProp
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  async function handleUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const dataUrl = await readImageFile(file);
+      setForm((prev) => ({ ...prev, imageUrl: dataUrl }));
+    } catch (err) {
+      notify(errorMessage(err), "danger");
+    }
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!form.imageUrl) {
+      notify("Pilih gambar dulu.", "danger");
+      return;
+    }
     try {
       if (editingId) {
         const updated = await api<HeroSlide>(`/api/hero/${editingId}`, "PATCH", form);
@@ -77,8 +94,13 @@ export default function HeroEditor({ slides, setSlides, notify }: HeroEditorProp
               <Form.Control value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             </Col>
             <Col md={6}>
-              <Form.Label className="fw-semibold">Gambar (path di folder public atau URL)</Form.Label>
-              <Form.Control value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} required />
+              <Form.Label className="fw-semibold">Upload Gambar</Form.Label>
+              <Form.Control type="file" accept={IMAGE_ACCEPT} onChange={handleUpload} />
+              <Form.Text className="text-body-secondary">JPG, PNG, WebP. Maksimal {MAX_IMAGE_KB} KB.</Form.Text>
+              {form.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={form.imageUrl} alt="Preview slide" className="d-block mt-2 rounded" style={{ width: 200, height: 110, objectFit: "cover" }} />
+              )}
             </Col>
             <Col xs={12}>
               <Form.Label className="fw-semibold">Teks di bawah judul</Form.Label>

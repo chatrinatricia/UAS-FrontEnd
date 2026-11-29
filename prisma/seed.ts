@@ -12,19 +12,19 @@ const HERO_SLIDES = [
   {
     title: "Kelezatan Otentik Kerak Telor Betawi",
     subtitle: "Menyusuri jejak aroma arang, gurihnya kelapa sangrai, dan kehangatan tradisi kuliner tempo doeloe.",
-    imageUrl: "/images/hero-bg.jpg",
+    imageUrl: "/images/hero-1.jpeg",
     sortOrder: 1,
   },
   {
     title: "Dimasak di Atas Bara Arang",
     subtitle: "Dibalik di atas bara tanpa minyak hingga kerak ketan matang dan harum.",
-    imageUrl: "/images/masak-kerak-telor-bang.jpeg",
+    imageUrl: "/images/hero-2.jpeg",
     sortOrder: 2,
   },
   {
     title: "Jajanan Legendaris Jakarta",
     subtitle: "Temukan penjaja kerak telor terbaik di lima wilayah Jakarta.",
-    imageUrl: "/images/bangdoel.jpg",
+    imageUrl: "/images/hero-3.jpeg",
     sortOrder: 3,
   },
 ];

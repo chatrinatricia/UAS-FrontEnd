@@ -30,7 +30,7 @@ export default function AboutSection({ about }: AboutSectionProps) {
                 alt={about.title}
                 fill
                 sizes="(min-width: 992px) 40vw, 100vw"
-                unoptimized={about.image.startsWith("http")}
+                unoptimized={!about.image.startsWith("/")}
                 className="about-photo-img"
               />
             </div>
