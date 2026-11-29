@@ -2,13 +2,17 @@ import { truncates } from "bcryptjs";
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const isUrlOrPath = (v: string) => v.startsWith("/") || /^https?:\/\//.test(v);
+// Gambar hasil upload dari browser (base64). Batas 450.000 karakter ~ file 300 KB.
+const isUploadedImage = (v: string) =>
+  v.length <= 450_000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+const isImage = (v: string) => isUrlOrPath(v) || isUploadedImage(v);
 
 export type HeroInput = { title: string; subtitle: string; imageUrl: string };
 
 export function parseHero(b: Partial<Record<keyof HeroInput, unknown>>): HeroInput | string {
   const data: HeroInput = { title: text(b.title), subtitle: text(b.subtitle), imageUrl: text(b.imageUrl) };
   if (!data.title) return "Judul slide wajib diisi.";
-  if (!isUrlOrPath(data.imageUrl)) return "Gambar harus berupa path (/images/...) atau URL.";
+  if (!isImage(data.imageUrl)) return "Gambar belum dipilih atau formatnya tidak valid.";
   return data;
 }
 
@@ -25,7 +29,7 @@ export function parseAbout(b: Partial<Record<keyof AboutInput, unknown>>): About
     feature2Title: text(b.feature2Title), feature2Text: text(b.feature2Text),
   };
   if (!data.title || !data.heading || !data.paragraph) return "Judul, sub-judul, dan paragraf wajib diisi.";
-  if (!isUrlOrPath(data.image)) return "Gambar harus berupa path (/images/...) atau URL.";
+  if (!isImage(data.image)) return "Gambar belum dipilih atau formatnya tidak valid.";
   return data;
 }
 

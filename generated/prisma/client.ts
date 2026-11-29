@@ -71,3 +71,8 @@ export type Place = Prisma.PlaceModel
  * 
  */
 export type Sejarah = Prisma.SejarahModel
+/**
+ * Model TutorialVideo
+ * 
+ */
+export type TutorialVideo = Prisma.TutorialVideoModel

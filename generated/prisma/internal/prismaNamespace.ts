@@ -402,7 +402,8 @@ export const ModelName = {
   AboutContent: 'AboutContent',
   Memory: 'Memory',
   Place: 'Place',
-  Sejarah: 'Sejarah'
+  Sejarah: 'Sejarah',
+  TutorialVideo: 'TutorialVideo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "heroSlide" | "aboutContent" | "memory" | "place" | "sejarah"
+    modelProps: "user" | "heroSlide" | "aboutContent" | "memory" | "place" | "sejarah" | "tutorialVideo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TutorialVideo: {
+      payload: Prisma.$TutorialVideoPayload<ExtArgs>
+      fields: Prisma.TutorialVideoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TutorialVideoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TutorialVideoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        findFirst: {
+          args: Prisma.TutorialVideoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TutorialVideoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        findMany: {
+          args: Prisma.TutorialVideoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>[]
+        }
+        create: {
+          args: Prisma.TutorialVideoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        createMany: {
+          args: Prisma.TutorialVideoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TutorialVideoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>[]
+        }
+        delete: {
+          args: Prisma.TutorialVideoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        update: {
+          args: Prisma.TutorialVideoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        deleteMany: {
+          args: Prisma.TutorialVideoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TutorialVideoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TutorialVideoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>[]
+        }
+        upsert: {
+          args: Prisma.TutorialVideoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TutorialVideoPayload>
+        }
+        aggregate: {
+          args: Prisma.TutorialVideoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTutorialVideo>
+        }
+        groupBy: {
+          args: Prisma.TutorialVideoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TutorialVideoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TutorialVideoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TutorialVideoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -983,6 +1058,15 @@ export const SejarahScalarFieldEnum = {
 } as const
 
 export type SejarahScalarFieldEnum = (typeof SejarahScalarFieldEnum)[keyof typeof SejarahScalarFieldEnum]
+
+
+export const TutorialVideoScalarFieldEnum = {
+  slot: 'slot',
+  title: 'title',
+  youtubeId: 'youtubeId'
+} as const
+
+export type TutorialVideoScalarFieldEnum = (typeof TutorialVideoScalarFieldEnum)[keyof typeof TutorialVideoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1241,6 +1325,7 @@ export type GlobalOmitConfig = {
   memory?: Prisma.MemoryOmit
   place?: Prisma.PlaceOmit
   sejarah?: Prisma.SejarahOmit
+  tutorialVideo?: Prisma.TutorialVideoOmit
 }
 
 /* Types for Logging */

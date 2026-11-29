@@ -7,6 +7,7 @@ import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import type { Notify } from "@/components/admin/types";
 import { api, errorMessage } from "@/lib/api";
+import { IMAGE_ACCEPT, MAX_IMAGE_KB, readImageFile } from "@/lib/image-upload";
 import type { AboutContent } from "@/lib/types";
 
 type AboutEditorProps = {
@@ -26,8 +27,24 @@ export default function AboutEditor({ initialAbout, notify }: AboutEditorProps) 
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
+  async function handleUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const dataUrl = await readImageFile(file);
+      setForm((prev) => ({ ...prev, image: dataUrl }));
+    } catch (err) {
+      notify(errorMessage(err), "danger");
+    }
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!form.image) {
+      notify("Pilih gambar dulu.", "danger");
+      return;
+    }
     setSaving(true);
     try {
       const saved = await api<AboutContent>("/api/about", "PUT", form);
@@ -62,8 +79,13 @@ export default function AboutEditor({ initialAbout, notify }: AboutEditorProps) 
             <Form.Control name="quote" value={form.quote} onChange={handleChange} />
           </Col>
           <Col md={6}>
-            <Form.Label className="fw-semibold">Gambar (path di folder public atau URL)</Form.Label>
-            <Form.Control name="image" value={form.image} onChange={handleChange} required />
+            <Form.Label className="fw-semibold">Upload Gambar</Form.Label>
+            <Form.Control type="file" accept={IMAGE_ACCEPT} onChange={handleUpload} />
+            <Form.Text className="text-body-secondary">JPG, PNG, WebP. Maksimal {MAX_IMAGE_KB} KB.</Form.Text>
+            {form.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={form.image} alt="Preview Pengenalan" className="d-block mt-2 rounded" style={{ width: 200, height: 130, objectFit: "cover" }} />
+            )}
           </Col>
           <Col md={6}>
             <Form.Label className="fw-semibold">Kartu 1: Judul</Form.Label>

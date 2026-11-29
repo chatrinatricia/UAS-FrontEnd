@@ -28,7 +28,7 @@ export default function HeroSection({ slides }: HeroSectionProps) {
               fill
               sizes="100vw"
               priority={index === 0}
-              unoptimized={slide.imageUrl.startsWith("http")}
+              unoptimized={!slide.imageUrl.startsWith("/")}
               className="hero-img"
             />
           </div>
